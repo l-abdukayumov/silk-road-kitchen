@@ -24,14 +24,15 @@ dishes so the food is ready when they arrive.
 - Menu with photos, prices in UZS and cooking time, filtered by category
   (All, Main, Salads, Drinks)
 - Dish details with quantity and "Add to pre-order"
+- Tapping a menu row or its "+" button opens Dish details; dishes are added
+  from Dish details
 - Book a table: date, time, number of guests, "Check availability"
 - If a table is free, show its number; if not, suggest another time
 - Pre-order screen: dishes, quantities, total in UZS, time when the kitchen
   starts cooking
+- A guest can confirm a booking with an empty pre-order
 - Confirm the booking and show a confirmation number (like SRK-1042)
 - "My bookings": see bookings with status and cancel a booking
-- Chef's rule from the README: a pre-order needs at least 2 hours before the
-  booking time
 
 ## Not in the first version
 - Online payment
@@ -42,6 +43,8 @@ dishes so the food is ready when they arrive.
   (name and phone are stored in the `Customer` class, but the guest does not
   type them in the wireframes)
 - Languages other than English
+- Chef's rule from the README: a pre-order needs at least 2 hours before the
+  booking time
 
 ## What success looks like
 Dilshod can see the app works if, in the first 3 months:

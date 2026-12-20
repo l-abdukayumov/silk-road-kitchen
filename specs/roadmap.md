@@ -15,12 +15,16 @@ and merged on its own. Screens follow the wireframes in `docs/wireframes/`.
       has photo, name, price in UZS and cooking time
 - [ ] Dish details screen (no tab bar): photo, name, price, prep time,
       description, quantity [-] [+], "Add to pre-order"
+- [ ] Tapping a menu row or its "+" button opens Dish details; adding from
+      Dish details returns to the Menu
+- [ ] Show "View pre-order" on the Menu when the pre-order is not empty
 
 ## Phase 3 - Book a table
 - [ ] Mock data for tables, and the `Table`, `Customer` and `Booking` types
 - [ ] "Book a table" screen: date, time, number of guests [-] [+]
-- [ ] "Check availability" button using `isFree(date, time)` and
-      `findFreeTable(date, time, guests)` (sequence diagram, steps 1-6)
+- [ ] "Check availability" button using `findFreeTable(date, time, guests)`;
+      it checks availability and capacity, then picks the smallest suitable
+      table (sequence diagram, steps 1-6)
 - [ ] If a table is free: "Table #5 is available!" and the
       "Continue to pre-order" button
 - [ ] If no table is free: message with another time to try (steps 7-8);
@@ -29,12 +33,12 @@ and merged on its own. Screens follow the wireframes in `docs/wireframes/`.
 ## Phase 4 - Pre-order
 - [ ] `PreOrder` and `OrderItem` types, `total()` and `kitchenStartTime()`
 - [ ] "Add to pre-order" adds the dish with its quantity (sequence diagram,
-      steps 9-10); ask me how the guest gets back to the Menu and to the
-      Pre-order screen
+      steps 9-10) and returns to the Menu
 - [ ] Pre-order screen: booking summary, dishes with [-] [+], "+ Add more
       dishes", total in UZS, "Kitchen starts cooking at"
-- [ ] Chef's rule: a pre-order is allowed only if the booking is at least
-      2 hours from now
+- [ ] "+ Add more dishes" returns to the Menu; the Menu's "View pre-order"
+      button opens the Pre-order screen
+- [ ] Allow an empty pre-order and confirm the table booking without dishes
 
 ## Phase 5 - Confirm the booking
 - [ ] "Confirm booking" creates the `Booking` (status `confirmed`) and the
@@ -51,9 +55,14 @@ and merged on its own. Screens follow the wireframes in `docs/wireframes/`.
       total
 - [ ] "Cancel Booking" button (status becomes `cancelled`)
 - [ ] Cancelled bookings stay in the list with the status "Cancelled"
+- [ ] Validate the documented paths: menu row to Dish details, unavailable
+      time suggestion, adding/reviewing a pre-order, confirming a booking,
+      and cancelling a booking
+- [ ] Run `npx tsc --noEmit`
 
 ## Phase 7 - Large and simple
 - [ ] Check every screen: buttons at least 56 px high, text at least 18 pt
 - [ ] Fix anything that is hard to read or hard to tap
 
-Later (not planned yet): online payment, reviews, loyalty points.
+Later (not planned yet): the chef's two-hour pre-order rule, online payment,
+reviews, loyalty points.
